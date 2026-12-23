@@ -3,7 +3,7 @@
  * Plugin Name: Digiter Migration Lite
  * Plugin URI: https://digiter.org/digiter-shop-documentation/digiter-migration-pro/
  * Description: Create portable database and wp-content ZIP backups for manual WordPress migration, with a guided restore checklist.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Requires at least: 6.6
  * Requires PHP: 8.2
  * Author: Digiter

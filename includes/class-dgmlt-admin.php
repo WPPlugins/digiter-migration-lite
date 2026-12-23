@@ -26,8 +26,8 @@ final class DGMLT_Admin {
 	public static function assets( $hook ) {
 		if ( 'toplevel_page_digiter-migration-lite' !== $hook ) { return; }
 		$main = dirname( __DIR__ ) . '/digiter-migration-lite.php';
-		wp_enqueue_style( 'dgmlt-admin', plugins_url( 'assets/admin.css', $main ), array(), '1.0.2' );
-		wp_enqueue_script( 'dgmlt-admin', plugins_url( 'assets/admin.js', $main ), array( 'wp-i18n' ), '1.0.2', true );
+		wp_enqueue_style( 'dgmlt-admin', plugins_url( 'assets/admin.css', $main ), array(), '1.0.3' );
+		wp_enqueue_script( 'dgmlt-admin', plugins_url( 'assets/admin.js', $main ), array( 'wp-i18n' ), '1.0.3', true );
 		wp_set_script_translations( 'dgmlt-admin', 'digiter-migration-lite' );
 		wp_localize_script( 'dgmlt-admin', 'dgmltConfig', array( 'url' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'dgmlt_backup' ) ) );
 	}
@@ -109,7 +109,22 @@ final class DGMLT_Admin {
 			<?php endforeach; if ( ! $dgmlt_found ) : ?><p><?php esc_html_e( 'No temporary backups yet.', 'digiter-migration-lite' ); ?></p><?php endif; ?>
 			</section>
 			<section class="dgmlt-card" id="dgmlt-restore"><h2><?php esc_html_e( 'Restore or move your site', 'digiter-migration-lite' ); ?></h2><ol><li><?php esc_html_e( 'Download and extract the ZIP on your computer. Read RESTORE.txt and manifest.json. Test on staging first and preserve a destination backup.', 'digiter-migration-lite' ); ?></li><li><?php esc_html_e( 'Install matching WordPress core on the destination and configure a fresh database with the source table prefix. Restore wp-content with your hosting file manager or SFTP.', 'digiter-migration-lite' ); ?></li><li><?php esc_html_e( 'Import all database/*.sql files in filename order using your database tool or concatenate them into one SQL file. The instructions include commands. SQL replaces tables with the same names.', 'digiter-migration-lite' ); ?></li><li><?php esc_html_e( 'If the domain or path changes, use a serialization-aware tool such as WP-CLI search-replace. Check login, media, plugins and permalinks before switching traffic.', 'digiter-migration-lite' ); ?></li></ol><p><?php esc_html_e( 'Manual restoration is free and does not require the Full version. Lite ZIP files are a separate open format; do not upload them to the Full version’s DGM4 importer.', 'digiter-migration-lite' ); ?></p></section>
-			<section class="dgmlt-card dgmlt-full" id="dgmlt-full"><span class="dgmlt-label"><?php esc_html_e( 'OPTIONAL UPGRADE', 'digiter-migration-lite' ); ?></span><h2><?php esc_html_e( 'Digiter Migration Full version', 'digiter-migration-lite' ); ?></h2><p><?php esc_html_e( 'The separately installed Full version adds DGM4 packages, staged restore, password-protected backups, scheduling, rollback and recovery tools. These features are not bundled or locked in Lite.', 'digiter-migration-lite' ); ?></p><a class="button button-primary" href="https://digiter.org/shop/?product=digiter-migration-pro" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Buy Full version', 'digiter-migration-lite' ); ?></a><ol><li><?php esc_html_e( 'Open the Digiter shop, select Digiter Migration and choose a license. Review the current price and renewal terms. Recurring plans require a verified Digiter Account.', 'digiter-migration-lite' ); ?></li><li><?php esc_html_e( 'Complete checkout on digiter.org and download the Full ZIP and license from your order or Customer Account.', 'digiter-migration-lite' ); ?></li><li><?php esc_html_e( 'Download any temporary Lite backups first. Deactivate Lite, then use Plugins → Add New → Upload Plugin to install and activate the Full ZIP. Enter the license in its License screen.', 'digiter-migration-lite' ); ?></li></ol><p><a href="https://digiter.org/digiter-shop-documentation/digiter-migration-pro/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Full version documentation', 'digiter-migration-lite' ); ?></a></p><p class="dgmlt-note"><?php esc_html_e( 'Opening the shop is optional. Lite sends no data to Digiter and never installs external software automatically. All Lite features remain free.', 'digiter-migration-lite' ); ?></p></section>
+			<section class="dgmlt-card dgmlt-full" id="dgmlt-full">
+				<h2><?php esc_html_e( 'Lite and Full compared', 'digiter-migration-lite' ); ?></h2>
+				<p><strong><?php esc_html_e( 'Lite (free)', 'digiter-migration-lite' ); ?></strong><br>
+					<?php esc_html_e( 'Create or resume one backup at a time on a single site. The unencrypted ZIP contains SQL files, local wp-content files and instructions for a manual restore with your hosting tools.', 'digiter-migration-lite' ); ?></p>
+				<p><strong><?php esc_html_e( 'Digiter Migration Pro (optional Full edition)', 'digiter-migration-lite' ); ?></strong><br>
+					<?php esc_html_e( 'Schedule backups, encrypt them with a password and restore in stages with rollback and emergency recovery. Portable mode preserves the destination server configuration. Complete mode supports recovery on the same server.', 'digiter-migration-lite' ); ?></p>
+				<p><strong><?php esc_html_e( 'Before switching', 'digiter-migration-lite' ); ?></strong><br>
+					<?php esc_html_e( 'Download your backups before deactivating Lite. Temporary copies expire after 24 hours and deactivation removes them. Pro cannot import Lite ZIPs. For a staged restore, create a new DGM4 backup in Pro, optionally encrypted as a DGE1 package.', 'digiter-migration-lite' ); ?></p>
+				<p><?php esc_html_e( 'Review the price and renewal terms in Digiter Shop. If you buy Pro, deactivate Lite and install the separate ZIP through Plugins > Add New > Upload Plugin. Activate Pro and enter your license.', 'digiter-migration-lite' ); ?></p>
+				<p>
+					<a href="<?php echo esc_url( 'https://digiter.org/demo/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Full demo simulation', 'digiter-migration-lite' ); ?></a> |
+					<a href="<?php echo esc_url( 'https://digiter.org/digiter-shop-documentation/digiter-migration-pro/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Full documentation', 'digiter-migration-lite' ); ?></a> |
+					<a href="<?php echo esc_url( 'https://digiter.org/shop/?product=digiter-migration-pro' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Digiter Shop', 'digiter-migration-lite' ); ?></a>
+				</p>
+				<p class="dgmlt-note"><?php esc_html_e( 'Lite sends no data to Digiter and never downloads or installs Pro.', 'digiter-migration-lite' ); ?></p>
+			</section>
 			</div>
 		</div>
 		<?php

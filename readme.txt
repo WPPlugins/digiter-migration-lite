@@ -4,7 +4,7 @@ Tags: backup, migration, database backup, export, restore
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,16 +20,25 @@ Digiter Migration Lite creates a standard ZIP containing your site's database ta
 
 https://www.youtube.com/watch?v=35jWuufyEwM
 
-**Included free**
+**What you can back up with Lite**
 
-* Administrator-controlled backup, resume, download and removal.
-* MySQL/MariaDB schema and data in ordered SQL chunks.
-* Local wp-content files in a portable ZIP.
-* Private system temporary storage outside the web root.
-* Authenticated, nonce-protected downloads restricted to the initiating administrator.
-* Manual restoration and domain-change guidance in WordPress and in every backup.
+* Start or resume a backup from the dashboard. Lite exports a single WordPress site's MySQL or MariaDB tables as numbered SQL files, along with local wp-content files, a manifest and RESTORE.txt.
+* Only the administrator who started a backup can download it. Lite stores the unencrypted ZIP outside the web root. Save it somewhere private and restore it manually with your hosting tools at no cost.
+* Leave the page open while the backup runs. Lite runs one backup at a time and has no built-in size cap. Available disk space, PHP limits and ZIP support still matter.
 
-No account, license, trial period, telemetry or remote service is required. All bundled features work without payment. There is no artificial backup size limit; PHP memory, execution time, ZIP and disk limits still apply. Keep the page open during backup; resume from the dashboard after interruption.
+All Lite features work without an account, license, trial period or remote service. Lite loads no remote assets, collects no telemetry and never downloads or installs the Full plugin.
+
+**What the separate Full version adds**
+
+* Schedule backups in **Digiter Migration Pro** and optionally protect them with a password. Pro uses DGM4 packages with optional DGE1 encryption.
+* Move a site in stages. Portable mode preserves the destination server configuration and updates supported URLs and paths in serialized WordPress data.
+* Use Complete mode for same-server recovery. Pro checks the package before restoring and provides rollback and emergency recovery tools.
+
+**Before switching editions**
+
+**Pro cannot import Lite ZIPs.** Keep them for manual restoration or create a new backup in Pro for a staged restore. Download Lite backups within 24 hours of starting the job and before deactivating Lite. Deactivation removes temporary copies.
+
+See the [Full documentation](https://digiter.org/digiter-shop-documentation/digiter-migration-pro/) and review the license and renewal terms in Digiter Shop. If you buy Pro, download the plugin ZIP and license from your order. Deactivate Lite, install the Pro ZIP through Plugins > Add New > Upload Plugin, then activate Pro and enter your license.
 
 **Before backing up**
 
@@ -42,12 +51,6 @@ Includes database tables with the current site's prefix and local wp-content fil
 **Restoring for free**
 
 Extract the ZIP locally, install clean compatible WordPress core on the destination, configure a fresh database with the source table prefix, copy wp-content and import every database/*.sql file in filename order. RESTORE.txt includes Linux/macOS and PowerShell commands to combine chunks into one database.sql file. SQL replaces matching tables: preserve the destination first. Use a serialization-aware tool such as WP-CLI search-replace when the domain or filesystem path changes. Verify login, media, plugins and permalinks before switching traffic.
-
-**Optional Full version**
-
-WordPress administrators can use the **Buy Full version** link on the Plugins screen or the plugin's own Full version section to open [Digiter Shop](https://digiter.org/shop/?product=digiter-migration-pro). Select Digiter Migration, review the current price and renewal terms, and complete checkout on digiter.org. Recurring plans require a verified Digiter Account. Download the Full ZIP and license from the order or Customer Account. Download your temporary Lite backups, deactivate Lite, then install the Full ZIP through Plugins > Add New > Upload Plugin and activate the license in its License screen.
-
-The separately distributed Full edition (listed in the shop as Digiter Migration Pro) includes DGM4/DGE1 packages, staged restore, encryption, schedules, rollback and recovery. This code is not bundled or locked inside Lite. Lite ZIP backups are independent of the Full format and cannot be imported by its DGM4 importer. Manual Lite restoration needs no purchase. Opening the shop is optional; the plugin makes no requests to Digiter, loads no remote assets and never downloads or installs premium code.
 
 **Privacy and retention**
 
@@ -87,6 +90,9 @@ Check your login, PHP ZIP, disk space and PHP limits. Reload and resume an inter
 2. The Lite manual restoration instructions and standard ZIP backup controls.
 
 == Changelog ==
+
+= 1.0.3 =
+* Clarify what a Lite ZIP contains, how to restore it manually and when to use Migration Pro.
 
 = 1.0.2 =
 * Recreate missing private temporary storage before locking the job registry.

@@ -205,7 +205,7 @@ final class DGMLT_Backup {
 				}
 				if ( 'done' === $job['phase'] ) {
 					global $wpdb;
-					$manifest = array( 'format' => 'Digiter Migration Lite ZIP 1', 'version' => '1.0.2', 'created_utc' => gmdate( 'c', $job['created'] ), 'source_url' => home_url(), 'site_url' => site_url(), 'table_prefix' => $wpdb->prefix, 'wordpress' => get_bloginfo( 'version' ), 'php' => PHP_VERSION, 'tables' => $job['tables'], 'rows' => $job['rows'], 'files' => $job['files'], 'excluded_entries' => $job['skipped'] );
+					$manifest = array( 'format' => 'Digiter Migration Lite ZIP 1', 'version' => '1.0.3', 'created_utc' => gmdate( 'c', $job['created'] ), 'source_url' => home_url(), 'site_url' => site_url(), 'table_prefix' => $wpdb->prefix, 'wordpress' => get_bloginfo( 'version' ), 'php' => PHP_VERSION, 'tables' => $job['tables'], 'rows' => $job['rows'], 'files' => $job['files'], 'excluded_entries' => $job['skipped'] );
 					self::add_string( $zip, 'manifest.json', wp_json_encode( $manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) );
 					self::add_string( $zip, 'RESTORE.txt', self::fs()->get_contents( dirname( __DIR__ ) . '/RESTORE.txt' ) );
 				}
