@@ -1,20 +1,24 @@
 === Digiter Migration Lite ===
 Contributors: digiterorg
-Tags: backup, migration, database, export, restore
+Tags: backup, migration, database backup, export, restore
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Portable database and wp-content ZIP backups for manual WordPress migration, with private temporary storage and a guided restore checklist.
+Export WordPress database SQL and wp-content files in a portable ZIP, resume backups and restore manually with hosting tools.
 
 == Description ==
 
-[Website: digiter.org](https://digiter.org/) | [Full version / Shop](https://digiter.org/shop/?product=digiter-migration-pro)
+[Website: digiter.org](https://digiter.org/) | [Full version / Shop](https://digiter.org/shop/?product=digiter-migration-pro) | [Full-edition demo simulations](https://digiter.org/demo/)
 
 Digiter Migration Lite creates a standard ZIP containing your site's database tables, wp-content files, a manifest and manual restoration instructions. Restore through your hosting tools without buying another plugin.
+
+**Lite video overview**
+
+https://www.youtube.com/watch?v=35jWuufyEwM
 
 **Included free**
 
@@ -51,7 +55,7 @@ Backups include users, password hashes, private content and plugin settings/secr
 
 **Source and licensing**
 
-Readable PHP, JavaScript and CSS are included. No build step is required. Original Digiter graphics and code are GPL-2.0-or-later. Screenshot 2 was supplied by the owner and explicitly shows the separate Full edition.
+Readable PHP, JavaScript and CSS are included. No build step is required. Original Digiter graphics and code are GPL-2.0-or-later. Both directory screenshots show the actual Lite interface.
 
 == Installation ==
 
@@ -80,9 +84,13 @@ Check your login, PHP ZIP, disk space and PHP limits. Reload and resume an inter
 == Screenshots ==
 
 1. Actual Digiter Migration Lite dashboard with local backup, manual restore instructions and an optional Full version link.
-2. Owner-supplied Full-edition reference: Digiter Migration Pro 5.2.17. Staged restore, encryption, licensing and recovery shown here belong to the separate Full version and are not included in Lite.
+2. The Lite manual restoration instructions and standard ZIP backup controls.
 
 == Changelog ==
+
+= 1.0.2 =
+* Recreate missing private temporary storage before locking the job registry.
+* Clean up expired entries after hosting temporary-directory cleanup without PHP warnings.
 
 = 1.0.1 =
 * Make the website and Full version shop links visible at the beginning of the description and provide the product homepage link.

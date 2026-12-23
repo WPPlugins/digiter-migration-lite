@@ -26,8 +26,8 @@ final class DGMLT_Admin {
 	public static function assets( $hook ) {
 		if ( 'toplevel_page_digiter-migration-lite' !== $hook ) { return; }
 		$main = dirname( __DIR__ ) . '/digiter-migration-lite.php';
-		wp_enqueue_style( 'dgmlt-admin', plugins_url( 'assets/admin.css', $main ), array(), '1.0.1' );
-		wp_enqueue_script( 'dgmlt-admin', plugins_url( 'assets/admin.js', $main ), array( 'wp-i18n' ), '1.0.1', true );
+		wp_enqueue_style( 'dgmlt-admin', plugins_url( 'assets/admin.css', $main ), array(), '1.0.2' );
+		wp_enqueue_script( 'dgmlt-admin', plugins_url( 'assets/admin.js', $main ), array( 'wp-i18n' ), '1.0.2', true );
 		wp_set_script_translations( 'dgmlt-admin', 'digiter-migration-lite' );
 		wp_localize_script( 'dgmlt-admin', 'dgmltConfig', array( 'url' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'dgmlt_backup' ) ) );
 	}

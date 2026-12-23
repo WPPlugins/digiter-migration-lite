@@ -81,8 +81,9 @@ final class DGMLT_Backup {
 
 	/** Serialize registry writes so concurrent jobs cannot overwrite each other's metadata. */
 	private static function update_registry( $id, $job ) {
+		$root = self::storage();
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- WP_Filesystem does not offer cross-request advisory locks.
-		$handle = fopen( self::root() . '/registry.lock', 'c' );
+		$handle = fopen( $root . '/registry.lock', 'c' );
 		if ( ! $handle ) {
 			throw new RuntimeException( esc_html__( 'Could not open the backup registry lock.', 'digiter-migration-lite' ) );
 		}
@@ -105,12 +106,18 @@ final class DGMLT_Backup {
 		}
 	}
 
-	/** A single active job per site avoids competing backup loads. */
-	public static function create() {
+	/** Hosts may remove temporary directories between requests or cron runs. */
+	private static function storage() {
 		$root = self::root();
 		if ( ! is_dir( $root ) && ! self::fs()->mkdir( $root, 0700 ) ) {
 			throw new RuntimeException( esc_html__( 'Could not create private backup storage.', 'digiter-migration-lite' ) );
 		}
+		return $root;
+	}
+
+	/** A single active job per site avoids competing backup loads. */
+	public static function create() {
+		$root = self::storage();
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Atomically serialize job creation; WP_Filesystem has no locking API.
 		$lock = fopen( $root . '/create.lock', 'c' );
 		if ( ! $lock ) {
@@ -198,7 +205,7 @@ final class DGMLT_Backup {
 				}
 				if ( 'done' === $job['phase'] ) {
 					global $wpdb;
-					$manifest = array( 'format' => 'Digiter Migration Lite ZIP 1', 'version' => '1.0.1', 'created_utc' => gmdate( 'c', $job['created'] ), 'source_url' => home_url(), 'site_url' => site_url(), 'table_prefix' => $wpdb->prefix, 'wordpress' => get_bloginfo( 'version' ), 'php' => PHP_VERSION, 'tables' => $job['tables'], 'rows' => $job['rows'], 'files' => $job['files'], 'excluded_entries' => $job['skipped'] );
+					$manifest = array( 'format' => 'Digiter Migration Lite ZIP 1', 'version' => '1.0.2', 'created_utc' => gmdate( 'c', $job['created'] ), 'source_url' => home_url(), 'site_url' => site_url(), 'table_prefix' => $wpdb->prefix, 'wordpress' => get_bloginfo( 'version' ), 'php' => PHP_VERSION, 'tables' => $job['tables'], 'rows' => $job['rows'], 'files' => $job['files'], 'excluded_entries' => $job['skipped'] );
 					self::add_string( $zip, 'manifest.json', wp_json_encode( $manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) );
 					self::add_string( $zip, 'RESTORE.txt', self::fs()->get_contents( dirname( __DIR__ ) . '/RESTORE.txt' ) );
 				}
